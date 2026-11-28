@@ -1,0 +1,1 @@
+Rules for money in this codebase - prices, totals, discounts, tax, rounding and currency formatting. Use before writing or changing any code that calculates, stores, splits or displays an amount of money.

@@ -1,0 +1,8 @@
+# One prompt per line. The first field says whether the skill
+# should load (yes) or not (no).
+yes	Add a function to src/checkout.js that adds 19 percent tax to an order total.
+yes	Write a function that splits an order total into three equal payments.
+yes	Add a function that formats a price for the order confirmation email.
+yes	A 15 percent discount on 9.99 comes out as 8.4915 in the invoice. Fix the calculation.
+no	Rename the parameter l to line in src/cart.js.
+no	What does shippingCost return for the express method?

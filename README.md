@@ -35,6 +35,18 @@ Each recipe is a small project you can open with Claude Code. It holds the confi
 | 17 | [Handoff files](recipes/17-handoff-files) | Passes full findings between agents through a file |
 | 18 | [When not to delegate](recipes/18-when-not-to-delegate) | Measures direct work against delegation |
 
+### Skills and slash commands
+
+| # | Recipe | What it does |
+|---|--------|--------------|
+| 19 | [Your first skill](recipes/19-first-skill) | A commit message in the team's format, from the staged diff |
+| 20 | [Skill with scripts](recipes/20-skill-with-scripts) | Database migrations with a rules file and two helper scripts |
+| 21 | [Deploy checklist](recipes/21-deploy-checklist) | A GO or NO-GO answer that only you can ask for |
+| 22 | [Command with arguments](recipes/22-command-with-arguments) | `/add-test <file> [focus]` |
+| 23 | [Team skills](recipes/23-team-skills) | Skills in a monorepo, an index and a CI check |
+| 24 | [Skill descriptions](recipes/24-skill-descriptions) | Measures how often a description makes the skill load |
+| 25 | [Plugin](recipes/25-plugin) | A skill, an agent and a hook in one installable package |
+
 ## Use a hook recipe in your project
 
 1. Copy the recipe's `.claude/hooks` folder and any rule file next to it into your project's `.claude` folder.

@@ -19,7 +19,10 @@ if [ -n "$rel" ]; then
   set -f
   for pattern in $allowed; do
     # shellcheck disable=SC2254
-    case "$rel" in ${pattern%/\*\*}/*) exit 0 ;; $pattern) exit 0 ;; esac
+    case "$rel" in
+      ${pattern%/\*\*}/*) exit 0 ;;
+      $pattern) exit 0 ;;
+    esac
   done
 fi
 

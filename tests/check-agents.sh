@@ -33,6 +33,7 @@ for file in "${files[@]}"; do
   done
   name=$(sed -n 's/^name: *//p' <<<"$front")
   [[ "$name" =~ ^[a-z0-9-]+$ ]] || bad "$file: name '$name'"
-  [ "$(wc -w <<<"$body")" -ge 20 ] || bad "$file: system prompt too short"
+  [ "$(wc -w <<<"$body")" -ge 20 ] ||
+    bad "$file: system prompt too short"
 done
 exit $status
