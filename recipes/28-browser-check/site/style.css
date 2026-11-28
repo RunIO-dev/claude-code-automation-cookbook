@@ -1,0 +1,27 @@
+body {
+  font-family: system-ui, sans-serif;
+  background: #f4f1ea;
+  margin: 0;
+}
+
+.product {
+  max-width: 360px;
+  margin: 60px auto;
+  padding: 32px;
+  background: #fff;
+  border-radius: 12px;
+}
+
+.price {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.stock {
+  color: #fff;
+}
+
+button {
+  padding: 12px 20px;
+  font-size: 16px;
+}

@@ -1,0 +1,10 @@
+{
+  "new_checkout": {
+    "enabled": false,
+    "note": "Waiting for the payment provider"
+  },
+  "free_shipping_banner": {
+    "enabled": true,
+    "note": "Holiday campaign"
+  }
+}

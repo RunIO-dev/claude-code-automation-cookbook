@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__flags__list_flags",
+      "mcp__flags__get_flag"
+    ],
+    "deny": [
+      "mcp__flags__set_flag"
+    ]
+  }
+}

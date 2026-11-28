@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "shop-db": {
+      "type": "stdio",
+      "command": "python3",
+      "args": ["${CLAUDE_PROJECT_DIR:-.}/servers/sqlite_readonly.py"],
+      "env": {
+        "DB_PATH": "${SHOP_DB_PATH:-data/shop.db}"
+      }
+    }
+  }
+}

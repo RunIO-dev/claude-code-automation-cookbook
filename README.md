@@ -47,6 +47,17 @@ Each recipe is a small project you can open with Claude Code. It holds the confi
 | 24 | [Skill descriptions](recipes/24-skill-descriptions) | Measures how often a description makes the skill load |
 | 25 | [Plugin](recipes/25-plugin) | A skill, an agent and a hook in one installable package |
 
+### MCP
+
+| # | Recipe | What it does |
+|---|--------|--------------|
+| 26 | [Database, read-only](recipes/26-database-read-only) | Claude queries SQLite and cannot change it |
+| 27 | [GitHub access](recipes/27-github-access) | Read freely, ask before writing, never touch secrets |
+| 28 | [Browser check](recipes/28-browser-check) | Page text and screenshots through headless Chrome |
+| 29 | [Project MCP config](recipes/29-project-mcp-config) | One `.mcp.json` for the whole team |
+| 30 | [Own MCP server](recipes/30-own-mcp-server) | A tool server in 90 lines, no dependencies |
+| 31 | [Limit MCP tools](recipes/31-limit-mcp-tools) | Deny the tools that write |
+
 ## Use a hook recipe in your project
 
 1. Copy the recipe's `.claude/hooks` folder and any rule file next to it into your project's `.claude` folder.

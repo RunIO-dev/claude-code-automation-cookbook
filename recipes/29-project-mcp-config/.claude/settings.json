@@ -1,0 +1,10 @@
+{
+  "enabledMcpjsonServers": ["shop-db", "flags"],
+  "permissions": {
+    "allow": [
+      "mcp__shop-db__*",
+      "mcp__flags__list_flags",
+      "mcp__flags__get_flag"
+    ]
+  }
+}
