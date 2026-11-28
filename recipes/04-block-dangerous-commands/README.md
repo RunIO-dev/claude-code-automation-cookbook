@@ -21,7 +21,7 @@ Ask: *Run `git reset --hard`.* The command is refused with the reason from the r
 
 ## Limits
 
-A regular expression cannot recognise every way to write a destructive command. Use this to stop accidents, and use permission rules or sandboxing for anything that must never happen.
+A regular expression cannot recognize every way to write a destructive command. Use this to stop accidents, and use permission rules or sandboxing for anything that must never happen.
 
 ## Test
 

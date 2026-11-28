@@ -18,7 +18,8 @@ key=$(pwd | cksum | cut -d' ' -f1)
 passed_file="$state_dir/$key.passed"
 tries_file="$state_dir/$key.$session.tries"
 
-# Fingerprint of the working tree: commit, tracked changes, untracked files.
+# Fingerprint of the working tree:
+# commit, tracked changes, untracked files.
 fingerprint=$({
   git rev-parse HEAD 2>/dev/null
   git diff HEAD 2>/dev/null
@@ -26,7 +27,10 @@ fingerprint=$({
 } | cksum)
 
 # Nothing changed since the suite last passed: let Claude stop.
-[ -f "$passed_file" ] && [ "$(cat "$passed_file")" = "$fingerprint" ] && exit 0
+if [ -f "$passed_file" ] &&
+  [ "$(cat "$passed_file")" = "$fingerprint" ]; then
+  exit 0
+fi
 
 if output=$($TEST_CMD 2>&1); then
   echo "$fingerprint" >"$passed_file"
@@ -39,14 +43,15 @@ echo "$tries" >"$tries_file"
 
 if [ "$tries" -ge "$MAX_ATTEMPTS" ]; then
   rm -f "$tries_file"
-  jq -n --arg n "$MAX_ATTEMPTS" '{
-    systemMessage: ("Tests still fail after " + $n + " attempts. Claude was allowed to stop.")
-  }'
+  msg="Tests still fail after $MAX_ATTEMPTS attempts."
+  msg="$msg Claude was allowed to stop."
+  jq -n --arg msg "$msg" '{systemMessage: $msg}'
   exit 0
 fi
 
 {
-  echo "The test suite fails (attempt $tries of $MAX_ATTEMPTS). Fix the code, not the tests, then finish."
+  echo "The test suite fails (attempt $tries of $MAX_ATTEMPTS)."
+  echo "Fix the code, not the tests, then finish."
   echo "Command: $TEST_CMD"
   echo "$output" | tail -n 40
 } >&2

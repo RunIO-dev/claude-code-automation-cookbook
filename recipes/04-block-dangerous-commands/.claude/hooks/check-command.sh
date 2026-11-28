@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 # PreToolUse hook for Bash: deny commands that destroy work, and ask the
-# user before commands that publish it. Rules live in .claude/command-rules:
-#   deny|ask <TAB> extended regex <TAB> reason shown to Claude or the user
-# This is a seat belt, not a sandbox: a regex cannot catch every spelling.
+# user before commands that publish it.
+# Rules live in .claude/command-rules, one per line:
+#   deny|ask <TAB> extended regex <TAB> reason
+# This is a seat belt, not a sandbox: a regex cannot catch every
+# way to write a command.
 
 input=$(cat)
 cmd=$(jq -r '.tool_input.command // empty' <<<"$input")
@@ -15,7 +17,7 @@ verdict="" why=""
 while IFS=$'\t' read -r action regex reason || [ -n "$action" ]; do
   case "$action" in deny | ask) ;; *) continue ;; esac
   if grep -Eiq -- "$regex" <<<"$cmd"; then
-    # deny wins over ask; the first matching rule of each kind supplies the reason
+    # deny wins over ask; the first match of each kind gives the reason
     if [ "$action" = deny ]; then
       verdict=deny why=$reason
       break

@@ -1,4 +1,5 @@
-# One glob per line. A pattern without a slash matches in every directory.
+# One glob per line.
+# A pattern without a slash matches in every directory.
 .env
 .env.*
 *.lock

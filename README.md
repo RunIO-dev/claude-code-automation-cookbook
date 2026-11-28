@@ -10,6 +10,7 @@ Each recipe is a small project you can open with Claude Code. It holds the confi
 
 | # | Recipe | Event | What it does |
 |---|--------|-------|--------------|
+| 00 | [Your first hook](recipes/00-first-hook) | `PreToolUse` | Logs every shell command Claude is about to run |
 | 01 | [Format after edit](recipes/01-format-after-edit) | `PostToolUse` | Formats every file Claude writes, using the project's own formatter |
 | 02 | [Protect files](recipes/02-protect-files) | `PreToolUse` | Refuses edits to paths listed in a glob file |
 | 03 | [Tests before stop](recipes/03-tests-before-stop) | `Stop` | Keeps Claude working while the test suite fails, with a retry limit |
