@@ -15,6 +15,12 @@ Each recipe is a small project you can open with Claude Code. It holds the confi
 | 02 | [Protect files](recipes/02-protect-files) | `PreToolUse` | Refuses edits to paths listed in a glob file |
 | 03 | [Tests before stop](recipes/03-tests-before-stop) | `Stop` | Keeps Claude working while the test suite fails, with a retry limit |
 | 04 | [Block dangerous commands](recipes/04-block-dangerous-commands) | `PreToolUse` | Denies destructive shell commands and asks before publishing ones |
+| 05 | [Session start context](recipes/05-session-start-context) | `SessionStart` | Gives Claude the branch, recent commits and team notes before the first prompt |
+| 06 | [Notify when waiting](recipes/06-notify-when-waiting) | `Notification` | Desktop or phone notification when Claude needs you |
+| 07 | [Audit log](recipes/07-audit-log) | `PostToolUse` | One JSON line per tool call |
+| 08 | [Prompt context](recipes/08-prompt-context) | `UserPromptSubmit` | Adds branch, ticket and date to every prompt |
+| 09 | [Check changed files](recipes/09-check-changed-files) | `PostToolUse` | Lints or syntax-checks each file Claude writes |
+| 10 | [Debug a hook](recipes/10-debug-a-hook) | any | A configuration checker and a trace wrapper |
 
 ## Use a recipe in your project
 

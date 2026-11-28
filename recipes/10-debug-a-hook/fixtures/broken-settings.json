@@ -1,0 +1,30 @@
+{
+  "hooks": {
+    "preToolUse": [
+      {
+        "matcher": "bash",
+        "hooks": [
+          { "type": "command", "command": "echo hi" }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/missing.sh"
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/fixtures/not-executable.sh"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      { "type": "command", "command": "echo done" }
+    ]
+  }
+}
