@@ -1,0 +1,29 @@
+{
+  "type": "object",
+  "properties": {
+    "bump": {
+      "type": "string",
+      "enum": ["patch", "minor", "major"],
+      "description": "major: existing callers can break. minor: new behavior that callers can use. patch: fixes only"
+    },
+    "reason": {
+      "type": "string",
+      "description": "One sentence: the commit that decides the bump"
+    },
+    "added": { "$ref": "#/$defs/lines" },
+    "changed": { "$ref": "#/$defs/lines" },
+    "fixed": { "$ref": "#/$defs/lines" },
+    "breaking": { "$ref": "#/$defs/lines" }
+  },
+  "required": ["bump", "reason", "added", "changed", "fixed", "breaking"],
+  "$defs": {
+    "lines": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "string",
+        "description": "One sentence for a user of the software, without a commit hash"
+      }
+    }
+  }
+}

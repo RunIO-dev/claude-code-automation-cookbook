@@ -1,6 +1,6 @@
 # Claude Code Automation Cookbook
 
-Working code for the book *The Claude Code Automation Cookbook* by Amer Malik Mohammed ([runio.dev](https://runio.dev)). The book is in progress; recipes are added here as they are finished.
+Working code for the book *The Claude Code Automation Cookbook* by Amer Malik Mohammed ([runio.dev](https://runio.dev)).
 
 Each recipe is a small project you can open with Claude Code. It holds the configuration, the scripts, and a `test.sh` that checks the scripts without calling Claude.
 
@@ -68,6 +68,14 @@ Each recipe is a small project you can open with Claude Code. It holds the confi
 | 35 | [Nightly report](recipes/35-nightly-report) | What changed and what needs attention |
 | 36 | [Batch](recipes/36-batch) | One prompt, many files, in parallel, resumable |
 | 37 | [Cost limits](recipes/37-cost-limits) | A daily budget and a spending ledger |
+
+### Pipelines
+
+| # | Recipe | What it does |
+|---|--------|--------------|
+| 38 | [Issue to pull request](recipes/38-issue-to-pr) | Plan, implement, test, review and describe |
+| 39 | [Safe refactoring](recipes/39-safe-refactor) | Pinned tests, one commit per step, undo on failure |
+| 40 | [Release](recipes/40-release) | Notes, version, changelog, and a GO or NO-GO |
 
 ## Use a hook recipe in your project
 

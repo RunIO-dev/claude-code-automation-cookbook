@@ -1,0 +1,15 @@
+{
+  "type": "object",
+  "properties": {
+    "go": {
+      "type": "boolean",
+      "description": "false if any problem makes the release wrong or misleading"
+    },
+    "problems": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Each confirmed problem in one sentence. Empty when go is true"
+    }
+  },
+  "required": ["go", "problems"]
+}
