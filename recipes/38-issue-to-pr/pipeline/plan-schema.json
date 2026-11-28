@@ -1,0 +1,33 @@
+{
+  "type": "object",
+  "properties": {
+    "ready": {
+      "type": "boolean",
+      "description": "false when the issue cannot be implemented without an answer from a person"
+    },
+    "question": {
+      "type": "string",
+      "description": "What a person has to decide, when ready is false. Empty otherwise."
+    },
+    "summary": {
+      "type": "string",
+      "description": "One or two sentences: what will change and why"
+    },
+    "steps": {
+      "type": "array",
+      "items": { "type": "string" },
+      "maxItems": 6,
+      "description": "The changes to make, in order. One sentence each, starting with the file. Include the tests to add. No background, no git or release steps."
+    },
+    "assumptions": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Small decisions you made that the issue does not state. One sentence each. Empty if there are none."
+    },
+    "files": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "required": ["ready", "question", "summary", "steps", "assumptions", "files"]
+}

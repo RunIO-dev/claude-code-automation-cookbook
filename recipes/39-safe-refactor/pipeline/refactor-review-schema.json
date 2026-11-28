@@ -1,0 +1,16 @@
+{
+  "type": "object",
+  "properties": {
+    "behavior_changed": {
+      "type": "boolean",
+      "description": "true if any input now gives a different result, error or side effect"
+    },
+    "summary": { "type": "string" },
+    "differences": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Each confirmed difference: the input, the old result and the new result"
+    }
+  },
+  "required": ["behavior_changed", "summary", "differences"]
+}

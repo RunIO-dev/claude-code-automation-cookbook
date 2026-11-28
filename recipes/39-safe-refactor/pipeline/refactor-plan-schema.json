@@ -1,0 +1,31 @@
+{
+  "type": "object",
+  "properties": {
+    "summary": { "type": "string" },
+    "files": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "The source files that the refactoring will touch"
+    },
+    "steps": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Imperative, under 60 characters, usable as a commit subject"
+          },
+          "what": {
+            "type": "string",
+            "description": "What to change, in two sentences at most"
+          },
+          "files": { "type": "array", "items": { "type": "string" } }
+        },
+        "required": ["title", "what", "files"]
+      }
+    }
+  },
+  "required": ["summary", "files", "steps"]
+}
