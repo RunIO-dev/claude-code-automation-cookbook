@@ -1,0 +1,7 @@
+{
+  "name": "recipe-01-format-after-edit",
+  "private": true,
+  "devDependencies": {
+    "prettier": "^3.3.0"
+  }
+}

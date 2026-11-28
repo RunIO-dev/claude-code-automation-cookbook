@@ -1,0 +1,10 @@
+# action	regex	reason
+deny	rm[[:space:]]+(-[a-zA-Z-]+[[:space:]]+)+(/|~|\$HOME|\.\.?)(/?[[:space:]]|/?$|/\*)	Recursive delete of the root, home, current or parent directory is not allowed. Delete specific paths instead.
+deny	git[[:space:]]+push([[:space:]].*)?[[:space:]](--force|-f)([[:space:]]|$)	Plain force push is not allowed. Use --force-with-lease, and only on your own branch.
+deny	git[[:space:]]+reset[[:space:]]+--hard	git reset --hard throws away uncommitted work. Use git stash, or ask the user.
+deny	git[[:space:]]+clean[[:space:]]+-[a-z]*f	git clean -f deletes untracked files permanently. List them with git clean -n and ask the user.
+deny	drop[[:space:]]+(table|database|schema)	Dropping tables or databases from the shell is not allowed. Write a migration.
+deny	(curl|wget)[^|;&]*\|[[:space:]]*(sudo[[:space:]]+)?(ba|z)?sh	Piping a download into a shell is not allowed. Download the script and show it to the user first.
+deny	chmod[[:space:]]+(-[a-z]+[[:space:]]+)*777	chmod 777 is not allowed. Grant the narrowest permission that works.
+ask	git[[:space:]]+push	Claude wants to push to the remote.
+ask	(npm|yarn|pnpm)[[:space:]]+publish|composer[[:space:]]+global	Claude wants to publish or change a global package.
