@@ -1,0 +1,2 @@
+# agent name, then the glob patterns it may write to
+test-writer test/** tests/**

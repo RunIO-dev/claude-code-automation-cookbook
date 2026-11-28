@@ -22,7 +22,20 @@ Each recipe is a small project you can open with Claude Code. It holds the confi
 | 09 | [Check changed files](recipes/09-check-changed-files) | `PostToolUse` | Lints or syntax-checks each file Claude writes |
 | 10 | [Debug a hook](recipes/10-debug-a-hook) | any | A configuration checker and a trace wrapper |
 
-## Use a recipe in your project
+### Subagents
+
+| # | Recipe | What it does |
+|---|--------|--------------|
+| 11 | [Code reviewer](recipes/11-code-reviewer) | Reviews every change before Claude reports it done |
+| 12 | [Read-only researcher](recipes/12-read-only-researcher) | Answers questions about the code and cannot change it |
+| 13 | [Test writer](recipes/13-test-writer) | Writes tests; a hook keeps its edits inside `test/` |
+| 14 | [Parallel agents](recipes/14-parallel-agents) | One small agent per module, all at once |
+| 15 | [Cheaper model](recipes/15-cheaper-model) | Routine work on Haiku beside a larger main model |
+| 16 | [Worktree isolation](recipes/16-worktree-isolation) | Experiments in a separate copy of the repository |
+| 17 | [Handoff files](recipes/17-handoff-files) | Passes full findings between agents through a file |
+| 18 | [When not to delegate](recipes/18-when-not-to-delegate) | Measures direct work against delegation |
+
+## Use a hook recipe in your project
 
 1. Copy the recipe's `.claude/hooks` folder and any rule file next to it into your project's `.claude` folder.
 2. Merge the recipe's `.claude/settings.json` into yours. If you already have a `hooks` key, add the event inside it; do not replace the object.
