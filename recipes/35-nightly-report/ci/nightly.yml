@@ -1,0 +1,39 @@
+# Copy to .github/workflows/nightly.yml
+# Needs the repository secret ANTHROPIC_API_KEY.
+name: Nightly report
+on:
+  schedule:
+    - cron: "30 3 * * 1-5" # 03:30 UTC, Monday to Friday
+  workflow_dispatch:
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 50
+
+      - name: Install Claude Code
+        run: |
+          curl -fsSL https://claude.ai/install.sh | bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Write the report
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: scripts/nightly-report.sh "24 hours ago" || true
+
+      - name: Publish the report as an issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          file="reports/$(date +%Y-%m-%d).md"
+          grep -q 'Claude was not called\|No commits since' "$file" &&
+            exit 0
+          gh issue create --title "Report $(date +%Y-%m-%d)" \
+            --label report --body-file "$file"

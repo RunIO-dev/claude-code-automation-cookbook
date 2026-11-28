@@ -58,6 +58,17 @@ Each recipe is a small project you can open with Claude Code. It holds the confi
 | 30 | [Own MCP server](recipes/30-own-mcp-server) | A tool server in 90 lines, no dependencies |
 | 31 | [Limit MCP tools](recipes/31-limit-mcp-tools) | Deny the tools that write |
 
+### Headless mode and CI
+
+| # | Recipe | What it does |
+|---|--------|--------------|
+| 32 | [Headless script](recipes/32-headless-script) | Explains a failed command, with JSON output |
+| 33 | [PR review](recipes/33-pr-review) | Reviews a diff and blocks on critical findings |
+| 34 | [Fix failing tests](recipes/34-fix-failing-tests) | Repairs the source inside hard limits |
+| 35 | [Nightly report](recipes/35-nightly-report) | What changed and what needs attention |
+| 36 | [Batch](recipes/36-batch) | One prompt, many files, in parallel, resumable |
+| 37 | [Cost limits](recipes/37-cost-limits) | A daily budget and a spending ledger |
+
 ## Use a hook recipe in your project
 
 1. Copy the recipe's `.claude/hooks` folder and any rule file next to it into your project's `.claude` folder.

@@ -1,0 +1,62 @@
+# Copy to .github/workflows/fix-ci.yml
+# Needs the repository secret ANTHROPIC_API_KEY, and a workflow
+# named "CI" that runs the tests.
+name: Fix failing CI
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+
+jobs:
+  fix:
+    # Only for failed runs on branches of this repository, and
+    # never for a branch that this workflow created itself.
+    if: >-
+      github.event.workflow_run.conclusion == 'failure' &&
+      github.event.workflow_run.head_repository.full_name ==
+        github.repository &&
+      !startsWith(github.event.workflow_run.head_branch, 'claude/') &&
+      github.event.workflow_run.head_branch != 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      BRANCH: ${{ github.event.workflow_run.head_branch }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_branch }}
+
+      - name: Install Claude Code
+        run: |
+          curl -fsSL https://claude.ai/install.sh | bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Try to fix the tests
+        id: fix
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          set +e
+          scripts/fix-tests.sh | tee fix.log
+          echo "status=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+
+      - name: Open a pull request with the fix
+        if: steps.fix.outputs.status == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain -- . ':!fix.log')" ]; then
+            echo "No change to propose."; exit 0
+          fi
+          git config user.name "claude-fix"
+          git config user.email "claude-fix@users.noreply.github.com"
+          git switch -c "claude/fix-$BRANCH"
+          git add -A -- . ':!fix.log'
+          git commit -m "fix: repair failing tests on $BRANCH"
+          git push --force-with-lease origin "claude/fix-$BRANCH"
+          gh pr create --base "$BRANCH" --head "claude/fix-$BRANCH" \
+            --title "Fix failing tests on $BRANCH" \
+            --body-file fix.log

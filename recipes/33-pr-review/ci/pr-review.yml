@@ -1,0 +1,54 @@
+# Copy to .github/workflows/pr-review.yml
+# Needs the repository secret ANTHROPIC_API_KEY.
+name: Claude review
+on:
+  pull_request:
+    types: [opened, synchronize, ready_for_review]
+
+concurrency:
+  group: claude-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    # Pull requests from forks do not get secrets, so skip them.
+    if: >-
+      github.event.pull_request.draft == false &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install Claude Code
+        run: |
+          curl -fsSL https://claude.ai/install.sh | bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Review
+        id: review
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BASE: origin/${{ github.base_ref }}
+        run: |
+          set +e
+          scripts/review-diff.sh "$BASE" > review.md
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+
+      - name: Post the review as a comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: gh pr comment "$PR" --body-file review.md --edit-last ||
+          gh pr comment "$PR" --body-file review.md
+
+      - name: Fail on a critical finding
+        if: steps.review.outputs.status == '1'
+        run: |
+          echo "The review reported a critical finding."
+          exit 1
