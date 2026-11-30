@@ -2,6 +2,8 @@
 
 Working code for the book *The Claude Code Automation Cookbook* by Amer Malik Mohammed ([runio.dev](https://runio.dev)).
 
+**Get the book on Amazon:** [paperback](https://www.amazon.com/dp/B0HT9HH7N5) · [Kindle](https://www.amazon.com/dp/B0HK64TVY8)
+
 Each recipe is a small project you can open with Claude Code. It holds the configuration, the scripts, and a `test.sh` that checks the scripts without calling Claude.
 
 ## Recipes
