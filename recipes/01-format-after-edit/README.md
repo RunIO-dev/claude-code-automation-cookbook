@@ -15,9 +15,18 @@ claude
 
 Ask: *Use the Write tool to create src/sum.js with `export const sum=(a,b)=>{return a+b}` on one line.* Open the file afterwards; Prettier has reformatted it.
 
+## Variant: files created with a shell command
+
+The hook sees only the `Edit` and `Write` tools. A file Claude creates with a shell command is not formatted by it. Two more scripts cover that case:
+
+- [`.claude/hooks/remember-changed.sh`](.claude/hooks/remember-changed.sh) runs at `SessionStart` and records which files were already changed.
+- [`.claude/hooks/format-changed.sh`](.claude/hooks/format-changed.sh) runs at `Stop` and formats every file that `git status` reports as changed since then.
+
+[`.claude/settings.with-stop-hook.json`](.claude/settings.with-stop-hook.json) registers all three hooks. Copy it over `settings.json` to use the variant. It needs a git repository.
+
 ## Limits
 
-The hook sees only the `Edit` and `Write` tools. A file Claude creates with a shell command is not formatted.
+The variant skips a file that was already changed before the session, even if Claude changes it again with a shell command.
 
 ## Test
 
